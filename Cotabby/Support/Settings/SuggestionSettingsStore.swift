@@ -341,7 +341,7 @@ struct SuggestionSettingsStore {
             )
         }()
         let resolvedAutomaticallyFixTypos =
-            userDefaults.object(forKey: Self.automaticallyFixTyposDefaultsKey) as? Bool ?? true
+            userDefaults.object(forKey: Self.automaticallyFixTyposDefaultsKey) as? Bool ?? false
         // Defaults to false so the metrics ring buffer stays empty until the user explicitly opts
         // in from the Performance pane.
         let resolvedPerformanceTrackingEnabled =

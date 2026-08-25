@@ -37,7 +37,7 @@ final class SuggestionSettingsStoreTests: XCTestCase {
         XCTAssertFalse(data.isCompletionSuggestionsEnabled)
         XCTAssertTrue(data.offerTypoCorrections)
         XCTAssertTrue(data.suppressCompletionsOnTypo)
-        XCTAssertTrue(data.automaticallyFixTypos)
+        XCTAssertFalse(data.automaticallyFixTypos)
         XCTAssertFalse(data.showIndicator)
         XCTAssertFalse(data.isSurfaceContextEnabled)
         XCTAssertFalse(data.isClipboardContextEnabled)
@@ -154,12 +154,12 @@ final class SuggestionSettingsStoreTests: XCTestCase {
 
     // MARK: - Save / load round-trips
 
-    func test_load_automaticTypoFixingDefaultsOn() async {
+    func test_load_automaticTypoFixingDefaultsOff() async {
         let defaults = makeIsolatedDefaults()
 
         let data = SuggestionSettingsStore(userDefaults: defaults).load(configuration: .standard)
 
-        XCTAssertTrue(data.automaticallyFixTypos)
+        XCTAssertFalse(data.automaticallyFixTypos)
     }
 
     func test_load_completionSuggestionsDefaultOffForSpellingOnlyExperience() async {
