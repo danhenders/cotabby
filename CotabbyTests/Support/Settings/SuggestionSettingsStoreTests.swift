@@ -29,6 +29,20 @@ final class SuggestionSettingsStoreTests: XCTestCase {
 
     // MARK: - Indicator mode vs legacy bool
 
+    func test_load_defaultsToQuietSpellingOnlyExperience() async {
+        let defaults = makeIsolatedDefaults()
+
+        let data = SuggestionSettingsStore(userDefaults: defaults).load(configuration: .standard)
+
+        XCTAssertFalse(data.isCompletionSuggestionsEnabled)
+        XCTAssertTrue(data.offerTypoCorrections)
+        XCTAssertTrue(data.suppressCompletionsOnTypo)
+        XCTAssertFalse(data.automaticallyFixTypos)
+        XCTAssertFalse(data.showIndicator)
+        XCTAssertFalse(data.isSurfaceContextEnabled)
+        XCTAssertFalse(data.isClipboardContextEnabled)
+    }
+
     func test_load_prefersIndicatorModeOverLegacyBool() async {
         let defaults = makeIsolatedDefaults()
         // Conflicting values: the newer mode key says hidden, the legacy bool says shown. The mode
@@ -148,6 +162,14 @@ final class SuggestionSettingsStoreTests: XCTestCase {
         XCTAssertFalse(data.automaticallyFixTypos)
     }
 
+    func test_load_completionSuggestionsDefaultOffForSpellingOnlyExperience() async {
+        let defaults = makeIsolatedDefaults()
+
+        let data = SuggestionSettingsStore(userDefaults: defaults).load(configuration: .standard)
+
+        XCTAssertFalse(data.isCompletionSuggestionsEnabled)
+    }
+
     func test_load_menuBarIconDefaultsVisible() async {
         let defaults = makeIsolatedDefaults()
 
@@ -173,6 +195,7 @@ final class SuggestionSettingsStoreTests: XCTestCase {
         store.saveGhostTextOpacity(0.5)
         store.saveGhostTextSizeMultiplier(0.8)
         store.saveFastModeEnabled(true)
+        store.saveCompletionSuggestionsEnabled(false)
         store.saveAutomaticallyFixTypos(true)
         store.saveMenuBarIconVisible(false)
         store.saveMenuBarWordCountVisible(false)
@@ -187,6 +210,7 @@ final class SuggestionSettingsStoreTests: XCTestCase {
         XCTAssertEqual(data.ghostTextOpacity, 0.5, accuracy: 0.0001)
         XCTAssertEqual(data.ghostTextSizeMultiplier, 0.8, accuracy: 0.0001)
         XCTAssertTrue(data.isFastModeEnabled)
+        XCTAssertFalse(data.isCompletionSuggestionsEnabled)
         XCTAssertTrue(data.automaticallyFixTypos)
         XCTAssertFalse(data.isMenuBarIconVisible)
         XCTAssertFalse(data.isMenuBarWordCountVisible)
@@ -616,6 +640,7 @@ final class SuggestionSettingsStoreTests: XCTestCase {
         store.saveOpenAICompatibleBaseURL("https://example.com/v1")
         store.saveOpenAICompatibleModelName("remote-model")
         store.saveOpenAICompatibleAPIMode(.completions)
+        store.saveCompletionSuggestionsEnabled(false)
         store.saveSelectedWordCountPreset(.fourToSeven)
         store.saveUsingCustomWordCountRange(true)
         store.saveCustomWordCountRange(low: 3, high: 9)

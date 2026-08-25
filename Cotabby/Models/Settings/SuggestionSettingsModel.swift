@@ -58,6 +58,9 @@ final class SuggestionSettingsModel: ObservableObject {
     /// Non-secret change token that lets lifecycle observers react to Keychain updates without
     /// publishing the credential itself.
     @Published private(set) var endpointCredentialRevision: UInt64 = 0
+    /// Whether AI-generated continuations are active. Turning this off keeps the native typo gate
+    /// running, giving users a correction-only mode without disabling Cotabby entirely.
+    @Published private(set) var isCompletionSuggestionsEnabled: Bool
     @Published private(set) var selectedWordCountPreset: SuggestionWordCountPreset
     /// When true, the active length budget reads `customWordCountLowWords...HighWords` and the
     /// curated `selectedWordCountPreset` is ignored for generation (but preserved as the value the
@@ -213,6 +216,7 @@ final class SuggestionSettingsModel: ObservableObject {
         openAICompatibleBaseURL = data.openAICompatibleBaseURL
         openAICompatibleModelName = data.openAICompatibleModelName
         openAICompatibleAPIMode = data.openAICompatibleAPIMode
+        isCompletionSuggestionsEnabled = data.isCompletionSuggestionsEnabled
         selectedWordCountPreset = data.selectedWordCountPreset
         isUsingCustomWordCountRange = data.isUsingCustomWordCountRange
         customWordCountLowWords = data.customWordCountLowWords
@@ -290,6 +294,7 @@ final class SuggestionSettingsModel: ObservableObject {
         openAICompatibleBaseURL = data.openAICompatibleBaseURL
         openAICompatibleModelName = data.openAICompatibleModelName
         openAICompatibleAPIMode = data.openAICompatibleAPIMode
+        isCompletionSuggestionsEnabled = data.isCompletionSuggestionsEnabled
         selectedWordCountPreset = data.selectedWordCountPreset
         isUsingCustomWordCountRange = data.isUsingCustomWordCountRange
         customWordCountLowWords = data.customWordCountLowWords
@@ -378,6 +383,7 @@ final class SuggestionSettingsModel: ObservableObject {
                 pluggedInEndpointModelName: pluggedInEndpointModelName
             ),
             completion: SuggestionCompletionSettings(
+                isCompletionSuggestionsEnabled: isCompletionSuggestionsEnabled,
                 selectedWordCountPreset: selectedWordCountPreset,
                 isUsingCustomWordCountRange: isUsingCustomWordCountRange,
                 customWordCountLowWords: customWordCountLowWords,
@@ -453,6 +459,7 @@ final class SuggestionSettingsModel: ObservableObject {
             suggestInIntegratedTerminals: settings.general.suggestInIntegratedTerminals,
             isLowPowerModeAutoDisableEnabled: settings.general.isLowPowerModeAutoDisableEnabled,
             selectedEngine: settings.engine.selectedEngine,
+            isCompletionSuggestionsEnabled: settings.completion.isCompletionSuggestionsEnabled,
             selectedWordCountPreset: settings.completion.selectedWordCountPreset,
             isUsingCustomWordCountRange: settings.completion.isUsingCustomWordCountRange,
             customWordCountRange: SuggestionWordRange.clamped(
@@ -488,6 +495,12 @@ final class SuggestionSettingsModel: ObservableObject {
 
         selectedEngine = engine
         store.saveSelectedEngine(engine)
+    }
+
+    func setCompletionSuggestionsEnabled(_ enabled: Bool) {
+        guard isCompletionSuggestionsEnabled != enabled else { return }
+        isCompletionSuggestionsEnabled = enabled
+        store.saveCompletionSuggestionsEnabled(enabled)
     }
 
     func setOpenAICompatibleBaseURL(_ baseURL: String) {
@@ -1514,7 +1527,8 @@ extension SuggestionSettingsModel: SuggestionSettingsProviding {
                 $isClipboardContextEnabled,
                 $isFastModeEnabled,
                 $mirrorPreference,
-                Publishers.CombineLatest3(
+                Publishers.CombineLatest4(
+                    $isCompletionSuggestionsEnabled,
                     $suppressCompletionsOnTypo,
                     $offerTypoCorrections,
                     $automaticallyFixTypos
@@ -1568,7 +1582,8 @@ extension SuggestionSettingsModel: SuggestionSettingsProviding {
                 let (globalState, disabledAppRules, engine, wordCountPreset) = combinedSettings
                 let (globallyEnabled, pauseState) = globalState
                 let (clipboardContextEnabled, fastModeEnabled, mirrorPreference, typoToggles) = presentationToggles
-                let (suppressOnTypo, offerCorrections, automaticallyFixTypos) = typoToggles
+                let (completionSuggestionsEnabled, suppressOnTypo, offerCorrections, automaticallyFixTypos) =
+                    typoToggles
                 let (userName, customRules, responseLanguages, enabledSpellingDictionaryCodes) = profile
                 let (debounce, focusPoll, multiLine, acceptToggles) = timing
                 let (autoAcceptPunctuation, addSpaceAfterAccept, streamWhileGenerating) = acceptToggles
@@ -1582,6 +1597,7 @@ extension SuggestionSettingsModel: SuggestionSettingsProviding {
                     suggestInIntegratedTerminals: suggestInIntegratedTerminals,
                     isLowPowerModeAutoDisableEnabled: lowPowerModeAutoDisableEnabled,
                     selectedEngine: engine,
+                    isCompletionSuggestionsEnabled: completionSuggestionsEnabled,
                     selectedWordCountPreset: wordCountPreset,
                     isUsingCustomWordCountRange: isCustomActive,
                     customWordCountRange: SuggestionWordRange.clamped(low: customLow, high: customHigh),

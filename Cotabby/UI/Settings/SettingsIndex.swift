@@ -39,6 +39,7 @@ enum SettingsItem: String, CaseIterable, Identifiable {
     case emojiPeopleStyle
     case emojiHistory
     // Writing
+    case aiWritingSuggestions
     case length
     case acceptPunctuation
     case addSpaceAfterAccept
@@ -115,7 +116,7 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .fadeInSuggestions: return "Fade In Suggestions"
         case .showFieldIndicator: return "Show Field Indicator"
         case .showWordCount: return "Show Word Count in Menu Bar"
-        case .showMenuBarIcon: return "Show Cotabby in Menu Bar"
+        case .showMenuBarIcon: return "Show Spellcat in Menu Bar"
         case .showKeyHint: return "Show Accept-Key Hint"
         case .ghostTextColor: return "Ghost Text Color"
         case .ghostTextOpacity: return "Ghost Text Opacity"
@@ -124,6 +125,7 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .emojiSkinTone: return "Skin Tone"
         case .emojiPeopleStyle: return "People Emoji Style"
         case .emojiHistory: return "Emoji History"
+        case .aiWritingSuggestions: return "AI Writing Suggestions"
         case .length: return "Length"
         case .name: return "Name"
         case .languages: return "Languages"
@@ -154,7 +156,7 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .acceptanceMode: return "Acceptance Mode"
         case .acceptWord: return "Accept Word"
         case .acceptEntireSuggestion: return "Accept Entire Suggestion"
-        case .toggleTabby: return "Toggle Cotabby"
+        case .toggleTabby: return "Toggle Spellcat"
         case .disabledApps: return "Disabled Apps"
         case .suggestInIntegratedTerminals: return "Suggest in Integrated Terminals"
         case .accessibility: return "Accessibility"
@@ -165,7 +167,7 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .resourceUsage: return "Live Resource Usage"
         case .recentRequests: return "Recent Requests"
         case .checkForUpdates: return "Check for Updates"
-        case .support: return "Support Cotabby"
+        case .support: return "Support Spellcat"
         case .githubRepository: return "GitHub Repository"
         case .wiki: return "Wiki & Contributor Guide"
         case .acknowledgements: return "Acknowledgements"
@@ -200,6 +202,7 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .emojiSkinTone: return "hand.raised.fingers.spread"
         case .emojiPeopleStyle: return "person.2"
         case .emojiHistory: return "clock.arrow.circlepath"
+        case .aiWritingSuggestions: return "text.append"
         case .length: return "ruler"
         case .name: return "person"
         case .languages: return "globe"
@@ -260,7 +263,7 @@ enum SettingsItem: String, CaseIterable, Identifiable {
             return .appearance
         case .emojiPicker, .emojiSkinTone, .emojiPeopleStyle, .emojiHistory:
             return .emoji
-        case .length, .acceptPunctuation, .addSpaceAfterAccept, .name, .languages, .customRules,
+        case .aiWritingSuggestions, .length, .acceptPunctuation, .addSpaceAfterAccept, .name, .languages, .customRules,
              .hideSuggestionsOnTypo, .offerTypoCorrections, .spellingDictionaries, .automaticallyFixTypos:
             return .writing
         case .extendedContext, .contextLivePreview:
@@ -288,9 +291,9 @@ enum SettingsItem: String, CaseIterable, Identifiable {
     /// phrasing the title doesn't carry ("looks too big", "on every keystroke").
     var summary: String {
         switch self {
-        case .enableGlobally: return "Turn Cotabby on or off everywhere without quitting."
+        case .enableGlobally: return "Turn Spellcat on or off everywhere without quitting."
         case .fastMode: return "Skip screenshot context for faster suggestions."
-        case .openAtLogin: return "Start Cotabby automatically when you log in."
+        case .openAtLogin: return "Start Spellcat automatically when you log in."
         case .includeClipboardContext: return "Let suggestions reference what you last copied."
         case .includeAppContext: return "Tell the model which app and window you are typing in."
         case .allowMultiLine: return "Allow continuations that span more than one line."
@@ -298,13 +301,13 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .addSpaceAfterAccept: return "Add a space when an accept finishes a word."
         case .inlineMacros: return "Type / for dates, math, units, currency, and randoms."
         case .onboarding: return "Replay the first-run setup walkthrough."
-        case .resetAllSettings: return "Restore every Cotabby setting to its original default."
+        case .resetAllSettings: return "Restore every Spellcat setting to its original default."
         case .suggestionDisplay: return "Inline ghost text, popup card, or automatic per app."
         case .streamWhileGenerating: return "Reveal ghost text token by token as the model writes."
         case .fadeInSuggestions: return "Fade new suggestions in smoothly instead of all at once."
         case .showFieldIndicator: return "Show a small icon when a field is ready for suggestions."
         case .showWordCount: return "Count accepted words next to the menu bar icon."
-        case .showMenuBarIcon: return "Hide menu bar clutter while Cotabby keeps running."
+        case .showMenuBarIcon: return "Hide menu bar clutter while Spellcat keeps running."
         case .showKeyHint: return "Show the accept-key badge beside the ghost text."
         case .ghostTextColor: return "Pick the color of the inline suggestion."
         case .ghostTextOpacity: return "How faint the suggestion looks before you accept it."
@@ -313,8 +316,9 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .emojiSkinTone: return "Prefer a skin tone in emoji suggestions."
         case .emojiPeopleStyle: return "Person, man, or woman variants when available."
         case .emojiHistory: return "Clear recently and frequently used emoji."
-        case .length: return "How many words Cotabby aims for per suggestion."
-        case .name: return "What Cotabby should call you."
+        case .aiWritingSuggestions: return "Turn off AI continuations while keeping spelling corrections."
+        case .length: return "How many words Spellcat aims for per suggestion."
+        case .name: return "What Spellcat should call you."
         case .languages: return "Languages suggestions should be written in."
         case .customRules: return "Your own style rules passed to the model."
         case .hideSuggestionsOnTypo: return "Pause completions while a word looks misspelled."
@@ -338,13 +342,13 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .endpointBaseURL: return "The OpenAI-compatible server address; /v1 is added when omitted."
         case .endpointAPIMode: return "Choose Chat Completions or Text Completions for this model."
         case .endpointAPIKey: return "Optional bearer token stored securely in Keychain."
-        case .endpointStatus: return "Whether Cotabby can reach the server and list its models."
+        case .endpointStatus: return "Whether Spellcat can reach the server and list its models."
         case .endpointModel: return "The model identifier sent to the configured endpoint."
         case .acceptanceMode: return "Whether the accept key takes a word or a phrase."
         case .acceptWord: return "The key that inserts the next word."
         case .acceptEntireSuggestion: return "The key that inserts the whole suggestion."
-        case .toggleTabby: return "A global hotkey that turns Cotabby on or off."
-        case .disabledApps: return "Apps where Cotabby never autocompletes."
+        case .toggleTabby: return "A global hotkey that turns Spellcat on or off."
+        case .disabledApps: return "Apps where Spellcat never autocompletes."
         case .suggestInIntegratedTerminals: return "Ghost text in VS Code and Cursor terminals."
         case .accessibility: return "Required to read the focused field and caret."
         case .inputMonitoring: return "Required to see keystrokes and the accept key."
@@ -353,12 +357,12 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .suggestionQualityStats: return "Shown, accepted, and withheld counters."
         case .resourceUsage: return "Live CPU and memory graphs for the app."
         case .recentRequests: return "Latency log of the most recent generations."
-        case .checkForUpdates: return "See if a newer Cotabby is available."
-        case .support: return "Tip the two students who build Cotabby."
+        case .checkForUpdates: return "Spellcat updates are installed from this fork."
+        case .support: return "Support the original Cotabby developers."
         case .githubRepository: return "Browse the source code and issues."
         case .wiki: return "Documentation and the contributor guide."
-        case .acknowledgements: return "Third-party packages Cotabby ships with."
-        case .uninstall: return "Remove Cotabby and its data from this Mac."
+        case .acknowledgements: return "Third-party packages Spellcat ships with."
+        case .uninstall: return "Remove Spellcat and its data from this Mac."
         }
     }
 
@@ -444,6 +448,9 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .emojiHistory:
             return ["history", "recent", "clear", "reset", "recents", "clear history",
                     "emoji history", "frequently used"]
+        case .aiWritingSuggestions:
+            return ["ai", "writing", "suggestions", "completion", "autocomplete", "continuation",
+                    "spelling only", "correction only", "answer questions", "ghost text"]
         case .length:
             return ["length", "words", "short", "long", "count", "verbose", "brief",
                     "tokens", "size", "concise", "min", "max", "range", "custom"]

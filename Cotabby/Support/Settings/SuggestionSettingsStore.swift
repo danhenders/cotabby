@@ -94,6 +94,7 @@ struct SuggestionSettingsStore {
     private static let openAICompatibleBaseURLDefaultsKey = "cotabbyOpenAICompatibleBaseURL"
     private static let openAICompatibleModelNameDefaultsKey = "cotabbyOpenAICompatibleModelName"
     private static let openAICompatibleAPIModeDefaultsKey = "cotabbyOpenAICompatibleAPIMode"
+    private static let completionSuggestionsEnabledDefaultsKey = "cotabbyCompletionSuggestionsEnabled"
     private static let selectedWordCountPresetDefaultsKey = "cotabbySelectedWordCountPreset"
     private static let usingCustomWordCountRangeDefaultsKey = "cotabbyUsingCustomWordCountRange"
     private static let customWordCountLowWordsDefaultsKey = "cotabbyCustomWordCountLowWords"
@@ -181,6 +182,7 @@ struct SuggestionSettingsStore {
         openAICompatibleBaseURLDefaultsKey,
         openAICompatibleModelNameDefaultsKey,
         openAICompatibleAPIModeDefaultsKey,
+        completionSuggestionsEnabledDefaultsKey,
         selectedWordCountPresetDefaultsKey,
         usingCustomWordCountRangeDefaultsKey,
         customWordCountLowWordsDefaultsKey,
@@ -254,7 +256,7 @@ struct SuggestionSettingsStore {
         ) {
             modeString != ActivationIndicatorMode.hidden.rawValue
         } else {
-            userDefaults.object(forKey: Self.showCaretIndicatorDefaultsKey) as? Bool ?? true
+            userDefaults.object(forKey: Self.showCaretIndicatorDefaultsKey) as? Bool ?? false
         }
         let resolvedShowAcceptanceHint = userDefaults.object(forKey: Self.showAcceptanceHintDefaultsKey) as? Bool ?? true
         // Defaults to false so ghost text stays out of terminals out of the box, matching how
@@ -289,6 +291,10 @@ struct SuggestionSettingsStore {
             .string(forKey: Self.openAICompatibleAPIModeDefaultsKey)
             .flatMap(OpenAICompatibleAPIMode.init(rawValue:))
             ?? .chatCompletions
+        // Existing installs retain the product's original autocomplete behaviour. Users can turn
+        // this off independently of global enablement to keep only deterministic typo handling.
+        let resolvedCompletionSuggestionsEnabled =
+            userDefaults.object(forKey: Self.completionSuggestionsEnabledDefaultsKey) as? Bool ?? false
         let resolvedWordCountPreset: SuggestionWordCountPreset = {
             let storedRaw = userDefaults.string(forKey: Self.selectedWordCountPresetDefaultsKey)
             // Migrate the retired "3-7" raw value to its replacement "4-7" so users who picked
@@ -314,7 +320,7 @@ struct SuggestionSettingsStore {
         // generic suggestions, the data never leaves the device, and the capture is one cached
         // Accessibility read per field. Users who want fully context-free prompts can switch it off.
         let resolvedSurfaceContextEnabled =
-            userDefaults.object(forKey: Self.surfaceContextEnabledDefaultsKey) as? Bool ?? true
+            userDefaults.object(forKey: Self.surfaceContextEnabledDefaultsKey) as? Bool ?? false
         // Defaults to false so the visual-context pipeline keeps running for existing users; opting
         // into fast mode turns it off.
         let resolvedFastModeEnabled =
@@ -529,6 +535,7 @@ struct SuggestionSettingsStore {
                 pluggedInEndpointModelName: resolvedPluggedInEndpointModelName
             ),
             completion: SuggestionCompletionSettings(
+                isCompletionSuggestionsEnabled: resolvedCompletionSuggestionsEnabled,
                 selectedWordCountPreset: resolvedWordCountPreset,
                 isUsingCustomWordCountRange: resolvedUsingCustomWordCountRange,
                 customWordCountLowWords: resolvedCustomRange.lowWords,
@@ -609,6 +616,7 @@ struct SuggestionSettingsStore {
         saveOpenAICompatibleBaseURL(data.openAICompatibleBaseURL)
         saveOpenAICompatibleModelName(data.openAICompatibleModelName)
         saveOpenAICompatibleAPIMode(data.openAICompatibleAPIMode)
+        saveCompletionSuggestionsEnabled(data.isCompletionSuggestionsEnabled)
         saveSelectedWordCountPreset(data.selectedWordCountPreset)
         saveUsingCustomWordCountRange(data.isUsingCustomWordCountRange)
         saveCustomWordCountRange(low: data.customWordCountLowWords, high: data.customWordCountHighWords)
@@ -803,6 +811,10 @@ struct SuggestionSettingsStore {
 
     func saveSelectedWordCountPreset(_ preset: SuggestionWordCountPreset) {
         userDefaults.set(preset.rawValue, forKey: Self.selectedWordCountPresetDefaultsKey)
+    }
+
+    func saveCompletionSuggestionsEnabled(_ enabled: Bool) {
+        userDefaults.set(enabled, forKey: Self.completionSuggestionsEnabledDefaultsKey)
     }
 
     func saveUsingCustomWordCountRange(_ enabled: Bool) {

@@ -51,6 +51,7 @@ final class SuggestionSettingsModelTests: XCTestCase {
             model.setCustomWordCountRange(low: 3, high: 9)
             model.setClipboardContextEnabled(false)
             model.setFastModeEnabled(true)
+            model.setCompletionSuggestionsEnabled(false)
             model.setSuppressCompletionsOnTypo(true)
             model.setOfferTypoCorrections(true)
             model.setAutomaticallyFixTypos(true)
@@ -98,6 +99,7 @@ final class SuggestionSettingsModelTests: XCTestCase {
         XCTAssertEqual(reloaded.customWordCountHighWords, 9)
         XCTAssertFalse(reloaded.isClipboardContextEnabled)
         XCTAssertTrue(reloaded.isFastModeEnabled)
+        XCTAssertFalse(reloaded.isCompletionSuggestionsEnabled)
         XCTAssertTrue(reloaded.suppressCompletionsOnTypo)
         XCTAssertTrue(reloaded.offerTypoCorrections)
         XCTAssertTrue(reloaded.automaticallyFixTypos)
@@ -165,6 +167,7 @@ final class SuggestionSettingsModelTests: XCTestCase {
         model.setClipboardContextEnabled(true)
         model.setSurfaceContextEnabled(false)
         model.setFastModeEnabled(true)
+        model.setCompletionSuggestionsEnabled(false)
         model.setSuppressCompletionsOnTypo(false)
         model.setOfferTypoCorrections(false)
         model.setAutomaticallyFixTypos(true)
@@ -219,6 +222,7 @@ final class SuggestionSettingsModelTests: XCTestCase {
         XCTAssertEqual(model.isClipboardContextEnabled, pristine.isClipboardContextEnabled)
         XCTAssertEqual(model.isSurfaceContextEnabled, pristine.isSurfaceContextEnabled)
         XCTAssertEqual(model.isFastModeEnabled, pristine.isFastModeEnabled)
+        XCTAssertEqual(model.isCompletionSuggestionsEnabled, pristine.isCompletionSuggestionsEnabled)
         XCTAssertEqual(model.suppressCompletionsOnTypo, pristine.suppressCompletionsOnTypo)
         XCTAssertEqual(model.offerTypoCorrections, pristine.offerTypoCorrections)
         XCTAssertEqual(model.automaticallyFixTypos, pristine.automaticallyFixTypos)
@@ -654,6 +658,7 @@ final class SuggestionSettingsModelTests: XCTestCase {
         XCTAssertEqual(snapshots.count, 1, "CombineLatest must emit the current state on subscribe")
         XCTAssertEqual(snapshots.last?.isGloballyEnabled, model.isGloballyEnabled)
         XCTAssertEqual(snapshots.last?.isTemporarilyPaused, false)
+        XCTAssertEqual(snapshots.last?.isCompletionSuggestionsEnabled, true)
 
         let countBeforeNoOp = snapshots.count
         model.setGloballyEnabled(model.isGloballyEnabled)
@@ -669,6 +674,9 @@ final class SuggestionSettingsModelTests: XCTestCase {
         model.enableCotabby()
         XCTAssertEqual(snapshots.last?.isTemporarilyPaused, false)
         XCTAssertTrue(model.isGloballyEnabled)
+
+        model.setCompletionSuggestionsEnabled(false)
+        XCTAssertEqual(snapshots.last?.isCompletionSuggestionsEnabled, false)
 
         // A custom-range edit flows into the snapshot pre-clamped.
         model.setUsingCustomWordCountRange(true)

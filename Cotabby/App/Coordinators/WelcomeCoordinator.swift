@@ -154,7 +154,7 @@ final class WelcomeCoordinator: NSObject, NSWindowDelegate {
             backing: .buffered,
             defer: false
         )
-        window.title = "Welcome to Cotabby"
+        window.title = "Welcome to Spellcat"
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.isMovableByWindowBackground = true
@@ -226,7 +226,7 @@ final class WelcomeCoordinator: NSObject, NSWindowDelegate {
             backing: .buffered,
             defer: false
         )
-        window.title = "Cotabby — Permissions"
+        window.title = "Spellcat — Permissions"
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.isMovableByWindowBackground = true

@@ -1,13 +1,17 @@
 
 <p align="center">
   <a href="https://cotabby.app" target="_blank">
-    <img height="150" alt="Cotabby logo" src=".github/assets/readme/logo.png" />
+    <img height="150" alt="Spellcat logo" src=".github/assets/readme/logo.png" />
   </a>
 </p>
 
-<h1 align="center">Cotabby [beta]</h1>
+<h1 align="center">Spellcat [beta]</h1>
 
-<p align="center"><em>Open-source, local-first AI autocomplete for macOS.</em></p>
+<p align="center"><em>Quiet, local-first spelling correction for macOS.</em></p>
+
+> **Fork notice:** Spellcat is a personal fork of [Cotabby](https://github.com/FuJacob/cotabby),
+> focused on deterministic spelling correction without unsolicited AI continuations. Cotabby's
+> original authors and AGPL-3.0 licence remain credited in this repository.
 
 <p align="center">
   <a href="https://cotabby.app">

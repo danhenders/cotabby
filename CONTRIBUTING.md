@@ -63,8 +63,8 @@ Accounts (a free account is enough), then re-run the script. To set the team by 
 You do not need a paid Apple Developer account to build or run Cotabby locally; a free personal
 team can sign and launch it. The paid program is only needed to distribute notarized builds.
 
-For everyday local work, use the **Cotabby Dev** scheme rather than `Cotabby`. It builds a separate
-app identity (`com.jacobfu.tabby.dev`, its own icon, auto-update disabled), so the permissions you
+For everyday local work, use the **Cotabby Dev** scheme rather than `Cotabby`. In this fork it builds
+the user-facing **Spellcat** app (`com.danhenders.spellcat`, its own icon, auto-update disabled), so the permissions you
 grant your dev build never collide with a released copy of Cotabby you have installed, and your
 Accessibility grant survives rebuilds. See [Run](#run).
 
@@ -137,9 +137,9 @@ From Xcode:
 
 1. Select the **Cotabby Dev** scheme (see [Local Setup](#local-setup) for why).
 2. Choose your Mac as the run destination.
-3. Build and run. The dev build is named "Cotabby Dev" and has its own menu bar icon.
+3. Build and run. The dev build is named "Spellcat" and has its own menu bar icon.
 4. Complete onboarding.
-5. Grant **Accessibility** and **Input Monitoring** to "Cotabby Dev" when prompted, and optionally
+5. Grant **Accessibility** and **Input Monitoring** to "Spellcat" when prompted, and optionally
    **Screen Recording** for visual context. These map to the features in
    [README.md](README.md#permissions).
 6. Pick Apple Intelligence if available, or use the Open Source engine with a downloaded GGUF
@@ -151,8 +151,8 @@ switching signing identity, or when an earlier unsigned build left a stale entry
 grant again:
 
 ```sh
-tccutil reset Accessibility com.jacobfu.tabby.dev
-tccutil reset ListenEvent com.jacobfu.tabby.dev
+tccutil reset Accessibility com.danhenders.spellcat
+tccutil reset ListenEvent com.danhenders.spellcat
 ```
 
 Then toggle the app back on in System Settings > Privacy & Security. Avoid ad-hoc "Sign to Run
@@ -190,8 +190,9 @@ unrelated style rewrites into functional PRs.
 
 ## Debugging
 
-The shared Xcode scheme passes `-cotabby-debug` by default in Debug builds. This enables
-developer-only diagnostics:
+Spellcat's daily-driver Xcode scheme launches without diagnostic overlays. To enable the full
+developer diagnostics for a debugging session, add `-cotabby-debug` under Run → Arguments or run
+`scripts/build_and_run.sh --debug`. This enables:
 
 - **Focus debug overlay**: translucent panels showing caret geometry, element bounds, focus
   polling events, and visual-context pipeline status.
@@ -200,7 +201,7 @@ developer-only diagnostics:
 - **Screenshot capture**: saves OCR debug screenshots to disk when the visual-context pipeline
   runs.
 
-To disable it, uncheck `-cotabby-debug` in the scheme's Run → Arguments tab.
+Remove or uncheck `-cotabby-debug` before returning to normal use.
 
 ## Pull Requests
 

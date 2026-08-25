@@ -44,7 +44,7 @@ final class AppUpdateManager {
         }
 
         guard Self.isUpdaterEnabledForThisBuild else {
-            // Dev builds carry a distinct bundle identifier (`com.jacobfu.tabby.dev`) so they hold
+            // Fork builds carry a distinct bundle identifier (`com.danhenders.spellcat`) so they hold
             // their own Accessibility/TCC grant, independent of the released app. Sparkle must never
             // run here: the prod appcast points at the Developer ID-signed release, and letting it
             // install would swap that bundle in over the dev app, collapsing the separate identity
