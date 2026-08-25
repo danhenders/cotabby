@@ -95,8 +95,8 @@ configFiles:
   Debug: Config/Signing.xcconfig
   Release: Config/Signing.xcconfig
 # Shared application target body. `Cotabby` (prod) and `Cotabby Dev` both build the same sources
-# from this template and differ only in identity-bearing settings below, so the dev build can hold
-# its own Accessibility/TCC grant without ever clobbering the released app's.
+# from this template and differ only in identity-bearing settings below. The local development
+# target ships with the user-facing Spellcat name so it cannot be confused with upstream Cotabby.
 targetTemplates:
   CotabbyApp:
     type: application
@@ -135,9 +135,8 @@ targetTemplates:
           - $(inherited)
           - "@executable_path/../Frameworks"
         MARKETING_VERSION: "1.0"
-        # PRODUCT_NAME follows the target name, so the prod target ships "Cotabby.app" while the dev
-        # target ships "Cotabby Dev.app" — two products that can coexist in /Applications, each with
-        # its own row in System Settings > Privacy. The per-target bundle identifier is set below.
+        # PRODUCT_NAME follows the target name unless a target overrides it. The fork's development
+        # target ships "Spellcat.app" with its own row in System Settings > Privacy.
         PRODUCT_NAME: $(TARGET_NAME)
         REGISTER_APP_GROUPS: YES
         SPARKLE_PUBLIC_ED_KEY: efJeZNfUISOs6npbxI2MLLe7sBB5tT/sVnTk9t/qBSY=
@@ -165,9 +164,10 @@ targets:
     settings:
       base:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIconDev
+        PRODUCT_NAME: Spellcat
         # Overridable so a contributor whose personal team rejects the shared id can set their own
         # COTABBY_DEV_BUNDLE_ID in Signing.local.xcconfig; defaults to the canonical dev identity.
-        PRODUCT_BUNDLE_IDENTIFIER: "$(COTABBY_DEV_BUNDLE_ID:default=com.jacobfu.tabby.dev)"
+        PRODUCT_BUNDLE_IDENTIFIER: "$(COTABBY_DEV_BUNDLE_ID:default=com.danhenders.spellcat)"
         # Keep this under `base:` so COTABBY_DEV is defined in EVERY configuration, Release included.
         # Do not scope it to `configs: Debug:`. A Release-config dev build (the scheme's Profile and
         # Archive actions) must still compile Sparkle out; otherwise it could pull the prod appcast
@@ -230,8 +230,8 @@ schemes:
         "Cotabby Dev": all
     run:
       config: Debug
-      commandLineArguments:
-        -cotabby-debug: true
+      # Keep the daily-driver build visually clean. Developers can opt into the focus and visual
+      # context overlays by adding `-cotabby-debug` in Xcode or running the debug helper explicitly.
     # Profile/Archive intentionally stay on Release for representative optimized timings. Versus a
     # prod Release build the only difference is COTABBY_DEV (Sparkle compiled out), which is not on
     # any hot path, so dev profiling stays representative while the artifact is never shippable.

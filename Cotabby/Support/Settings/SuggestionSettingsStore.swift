@@ -256,7 +256,7 @@ struct SuggestionSettingsStore {
         ) {
             modeString != ActivationIndicatorMode.hidden.rawValue
         } else {
-            userDefaults.object(forKey: Self.showCaretIndicatorDefaultsKey) as? Bool ?? true
+            userDefaults.object(forKey: Self.showCaretIndicatorDefaultsKey) as? Bool ?? false
         }
         let resolvedShowAcceptanceHint = userDefaults.object(forKey: Self.showAcceptanceHintDefaultsKey) as? Bool ?? true
         // Defaults to false so ghost text stays out of terminals out of the box, matching how
@@ -294,7 +294,7 @@ struct SuggestionSettingsStore {
         // Existing installs retain the product's original autocomplete behaviour. Users can turn
         // this off independently of global enablement to keep only deterministic typo handling.
         let resolvedCompletionSuggestionsEnabled =
-            userDefaults.object(forKey: Self.completionSuggestionsEnabledDefaultsKey) as? Bool ?? true
+            userDefaults.object(forKey: Self.completionSuggestionsEnabledDefaultsKey) as? Bool ?? false
         let resolvedWordCountPreset: SuggestionWordCountPreset = {
             let storedRaw = userDefaults.string(forKey: Self.selectedWordCountPresetDefaultsKey)
             // Migrate the retired "3-7" raw value to its replacement "4-7" so users who picked
@@ -320,7 +320,7 @@ struct SuggestionSettingsStore {
         // generic suggestions, the data never leaves the device, and the capture is one cached
         // Accessibility read per field. Users who want fully context-free prompts can switch it off.
         let resolvedSurfaceContextEnabled =
-            userDefaults.object(forKey: Self.surfaceContextEnabledDefaultsKey) as? Bool ?? true
+            userDefaults.object(forKey: Self.surfaceContextEnabledDefaultsKey) as? Bool ?? false
         // Defaults to false so the visual-context pipeline keeps running for existing users; opting
         // into fast mode turns it off.
         let resolvedFastModeEnabled =
@@ -341,7 +341,7 @@ struct SuggestionSettingsStore {
             )
         }()
         let resolvedAutomaticallyFixTypos =
-            userDefaults.object(forKey: Self.automaticallyFixTyposDefaultsKey) as? Bool ?? false
+            userDefaults.object(forKey: Self.automaticallyFixTyposDefaultsKey) as? Bool ?? true
         // Defaults to false so the metrics ring buffer stays empty until the user explicitly opts
         // in from the Performance pane.
         let resolvedPerformanceTrackingEnabled =

@@ -2,20 +2,21 @@
 set -euo pipefail
 
 MODE="${1:-run}"
-APP_NAME="Cotabby Dev"
-BUNDLE_ID="com.jacobfu.tabby.dev"
+SCHEME_NAME="Cotabby Dev"
+APP_NAME="Spellcat"
+BUNDLE_ID="com.danhenders.spellcat"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DERIVED_DATA="$ROOT_DIR/build/DerivedData"
 APP_BUNDLE="$DERIVED_DATA/Build/Products/Debug/$APP_NAME.app"
 APP_BINARY="$APP_BUNDLE/Contents/MacOS/$APP_NAME"
 
-# Cotabby Dev has its own bundle identity so rebuilding it does not disturb the permissions or
-# settings of the production app. Stop only the dev process before replacing its executable.
+# Spellcat has its own bundle identity so rebuilding it does not disturb upstream Cotabby data.
+# Stop only the forked app process before replacing its executable.
 pkill -x "$APP_NAME" >/dev/null 2>&1 || true
 
 xcodebuild \
   -project "$ROOT_DIR/Cotabby.xcodeproj" \
-  -scheme "$APP_NAME" \
+  -scheme "$SCHEME_NAME" \
   -configuration Debug \
   -destination "platform=macOS" \
   -derivedDataPath "$DERIVED_DATA" \
@@ -23,7 +24,7 @@ xcodebuild \
   build
 
 open_app() {
-  /usr/bin/open -n "$APP_BUNDLE" --args -cotabby-debug
+  /usr/bin/open -n "$APP_BUNDLE"
 }
 
 wait_for_app() {

@@ -32,10 +32,10 @@ struct AboutPaneView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
 
             VStack(alignment: .leading, spacing: 2) {
-                Text("Cotabby")
+                Text("Spellcat")
                     .font(.system(size: 16, weight: .semibold, design: .rounded))
 
-                Text("Local macOS AI Autocomplete")
+                Text("Quiet macOS Spelling Correction")
                     .font(.system(size: 12, design: .rounded))
                     .foregroundStyle(.secondary)
 
@@ -64,13 +64,13 @@ struct AboutPaneView: View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 8) {
                 Text(
-                    "Cotabby started from a simple belief: AI should run on your device, "
-                    + "respect your privacy, and remain open to everyone."
+                    "Spellcat is a personal fork of Cotabby focused on quiet, deterministic "
+                    + "spelling correction without unsolicited AI continuations."
                 )
 
                 Text(
-                    "We're building Cotabby in our spare time, one release at a time. "
-                    + "If Cotabby has helped you, your support helps us keep improving it."
+                    "Cotabby remains the upstream open-source project. If this fork helps you, "
+                    + "consider supporting its original developers."
                 )
             }
             .foregroundStyle(.secondary)
@@ -78,7 +78,7 @@ struct AboutPaneView: View {
 
             if let supportURL = URL(string: "https://ko-fi.com/cotabby") {
                 Link(destination: supportURL) {
-                    Label("Support Cotabby", systemImage: "heart.fill")
+                    Label("Support Cotabby Upstream", systemImage: "heart.fill")
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(.blue)
@@ -90,15 +90,15 @@ struct AboutPaneView: View {
     /// search can scroll to and pulse individually.
     @ViewBuilder
     private var resourceRows: some View {
-        if let repoURL = URL(string: "https://github.com/FuJacob/Cotabby") {
+        if let repoURL = URL(string: "https://github.com/danhenders/cotabby") {
             Link(destination: repoURL) {
-                Label("GitHub Repository", systemImage: "chevron.left.forwardslash.chevron.right")
+                Label("Spellcat Fork on GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
             }
             .settingsItem(.githubRepository)
         }
-        if let wikiURL = URL(string: "https://github.com/FuJacob/Cotabby/wiki") {
-            Link(destination: wikiURL) {
-                Label("Wiki & Contributor Guide", systemImage: "book")
+        if let upstreamURL = URL(string: "https://github.com/FuJacob/Cotabby") {
+            Link(destination: upstreamURL) {
+                Label("Original Cotabby Project", systemImage: "arrow.up.right.square")
             }
             .settingsItem(.wiki)
         }
@@ -114,8 +114,8 @@ struct AboutPaneView: View {
     @ViewBuilder
     private var uninstallText: some View {
         Text(
-            "Remove Cotabby from Applications. To fully clean up app data, "
-            + "delete ~/Library/Application Support/Cotabby."
+            "Remove Spellcat from Applications. To fully clean up app data, "
+            + "delete ~/Library/Application Support/Spellcat."
         )
         .font(.caption)
         .foregroundStyle(.secondary)

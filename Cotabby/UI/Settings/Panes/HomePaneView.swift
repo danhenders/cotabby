@@ -111,7 +111,7 @@ struct HomePaneView: View {
                 .opacity(hasAppeared ? 1 : 0)
 
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text("Cotabby")
+                Text("Spellcat")
                     .font(.system(size: 26, weight: .bold, design: .rounded))
                 if let version = appVersionText {
                     Text(version)
@@ -258,7 +258,7 @@ struct HomePaneView: View {
         HomeStatusCard(
             systemImage: "power",
             tint: suggestionSettings.isGloballyEnabled ? .green : .gray,
-            title: "Cotabby",
+            title: "Spellcat",
             caption: suggestionSettings.isGloballyEnabled ? "Active" : "Paused"
         ) {
             Toggle("", isOn: globallyEnabledBinding)
@@ -266,7 +266,7 @@ struct HomePaneView: View {
                 .controlSize(.small)
                 .labelsHidden()
                 .tint(.green)
-                .accessibilityLabel("Enable Cotabby globally")
+                .accessibilityLabel("Enable Spellcat globally")
         }
     }
 
@@ -385,7 +385,7 @@ struct HomePaneView: View {
         HStack(spacing: 6) {
             Text("Free & open source")
             footerDot
-            if let repoURL = URL(string: "https://github.com/FuJacob/Cotabby") {
+            if let repoURL = URL(string: "https://github.com/danhenders/cotabby") {
                 Link("GitHub", destination: repoURL)
             }
             footerDot
@@ -397,8 +397,8 @@ struct HomePaneView: View {
                 }
             }
             footerDot
-            if let wikiURL = URL(string: "https://github.com/FuJacob/Cotabby/wiki") {
-                Link("Wiki", destination: wikiURL)
+            if let upstreamURL = URL(string: "https://github.com/FuJacob/Cotabby") {
+                Link("Upstream", destination: upstreamURL)
             }
         }
         .font(.caption)

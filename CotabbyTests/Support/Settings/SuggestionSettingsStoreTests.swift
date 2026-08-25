@@ -29,6 +29,20 @@ final class SuggestionSettingsStoreTests: XCTestCase {
 
     // MARK: - Indicator mode vs legacy bool
 
+    func test_load_defaultsToQuietSpellingOnlyExperience() async {
+        let defaults = makeIsolatedDefaults()
+
+        let data = SuggestionSettingsStore(userDefaults: defaults).load(configuration: .standard)
+
+        XCTAssertFalse(data.isCompletionSuggestionsEnabled)
+        XCTAssertTrue(data.offerTypoCorrections)
+        XCTAssertTrue(data.suppressCompletionsOnTypo)
+        XCTAssertTrue(data.automaticallyFixTypos)
+        XCTAssertFalse(data.showIndicator)
+        XCTAssertFalse(data.isSurfaceContextEnabled)
+        XCTAssertFalse(data.isClipboardContextEnabled)
+    }
+
     func test_load_prefersIndicatorModeOverLegacyBool() async {
         let defaults = makeIsolatedDefaults()
         // Conflicting values: the newer mode key says hidden, the legacy bool says shown. The mode
@@ -140,20 +154,20 @@ final class SuggestionSettingsStoreTests: XCTestCase {
 
     // MARK: - Save / load round-trips
 
-    func test_load_automaticTypoFixingDefaultsOff() async {
+    func test_load_automaticTypoFixingDefaultsOn() async {
         let defaults = makeIsolatedDefaults()
 
         let data = SuggestionSettingsStore(userDefaults: defaults).load(configuration: .standard)
 
-        XCTAssertFalse(data.automaticallyFixTypos)
+        XCTAssertTrue(data.automaticallyFixTypos)
     }
 
-    func test_load_completionSuggestionsDefaultOnForExistingBehaviour() async {
+    func test_load_completionSuggestionsDefaultOffForSpellingOnlyExperience() async {
         let defaults = makeIsolatedDefaults()
 
         let data = SuggestionSettingsStore(userDefaults: defaults).load(configuration: .standard)
 
-        XCTAssertTrue(data.isCompletionSuggestionsEnabled)
+        XCTAssertFalse(data.isCompletionSuggestionsEnabled)
     }
 
     func test_load_menuBarIconDefaultsVisible() async {

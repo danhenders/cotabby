@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# dev-setup.sh - generate Config/Signing.local.xcconfig so you can build and run Cotabby locally.
+# dev-setup.sh - generate Config/Signing.local.xcconfig so you can build and run Spellcat locally.
 #
 # Cotabby's shared xcconfig defaults to the maintainer team so its members can build immediately.
 # Contributors on another team supply their own team id once. This script detects it from an Apple
@@ -79,11 +79,11 @@ cat > "$local_xcconfig" <<EOF
 DEVELOPMENT_TEAM = $team
 
 // Optional: uncomment and set if your personal team rejects the shared dev bundle id
-// (Xcode: "Failed to register bundle identifier"). Gives the "Cotabby Dev" build its own id.
-// COTABBY_DEV_BUNDLE_ID = com.yourname.tabby.dev
+// (Xcode: "Failed to register bundle identifier"). Gives Spellcat its own id.
+// COTABBY_DEV_BUNDLE_ID = com.yourname.spellcat
 EOF
 
 echo "Wrote $local_xcconfig"
 echo "  DEVELOPMENT_TEAM = $team"
 echo
-echo "Next: open Cotabby.xcodeproj, select the \"Cotabby Dev\" scheme, and run."
+echo "Next: open Cotabby.xcodeproj, select the \"Cotabby Dev\" scheme, and run Spellcat."

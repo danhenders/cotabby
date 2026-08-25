@@ -30,7 +30,7 @@ struct WritingPaneView: View {
                 } label: {
                     SettingsRowLabel(
                         title: "Length",
-                        description: "How many words Cotabby aims for per suggestion. Shorter is snappier; " +
+                        description: "How many words Spellcat aims for per suggestion. Shorter is snappier; " +
                             "longer covers more thoughts but takes longer to generate.",
                         systemImage: "ruler"
                     )
@@ -51,7 +51,7 @@ struct WritingPaneView: View {
                         wordCountField(value: customHighBinding, label: "Maximum word count")
                     }
                     Text("Token budget scales by your selected language. Multiple languages or a " +
-                        "language Cotabby doesn't recognize use the English ratio.")
+                        "language Spellcat doesn't recognize use the English ratio.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -151,7 +151,7 @@ struct WritingPaneView: View {
                         Text("Name")
                             .font(.system(size: 13, weight: .medium))
 
-                        TextField("What should Cotabby call you?", text: Binding(
+                        TextField("What should Spellcat call you?", text: Binding(
                             get: { suggestionSettings.userName },
                             set: { suggestionSettings.setUserName($0) }
                         ))

@@ -360,7 +360,7 @@ final class ModelDownloadManager: ObservableObject {
         panel.allowsMultipleSelection = true
         panel.allowedContentTypes = [UTType(filenameExtension: "gguf") ?? .data]
         panel.prompt = "Import"
-        panel.message = "Choose .gguf models to import into Cotabby"
+        panel.message = "Choose .gguf models to import into Spellcat"
 
         guard panel.runModal() == .OK else {
             return
