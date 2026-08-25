@@ -32,6 +32,8 @@ struct SuggestionEngineSettings: Equatable {
 
 /// Completion length, timing, streaming, and acceptance behavior.
 struct SuggestionCompletionSettings: Equatable {
+    /// When false, the deterministic typo gate still runs but model-generated continuations do not.
+    var isCompletionSuggestionsEnabled: Bool
     var selectedWordCountPreset: SuggestionWordCountPreset
     var isUsingCustomWordCountRange: Bool
     var customWordCountLowWords: Int
@@ -207,6 +209,11 @@ extension SuggestionSettingsData {
     var selectedWordCountPreset: SuggestionWordCountPreset {
         get { completion.selectedWordCountPreset }
         set { completion.selectedWordCountPreset = newValue }
+    }
+
+    var isCompletionSuggestionsEnabled: Bool {
+        get { completion.isCompletionSuggestionsEnabled }
+        set { completion.isCompletionSuggestionsEnabled = newValue }
     }
 
     var isUsingCustomWordCountRange: Bool {

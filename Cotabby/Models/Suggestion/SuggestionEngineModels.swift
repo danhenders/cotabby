@@ -113,6 +113,10 @@ struct SuggestionSettingsSnapshot: Equatable, Sendable {
     /// Whether the availability gate pauses suggestions during Low Power Mode.
     let isLowPowerModeAutoDisableEnabled: Bool
     let selectedEngine: SuggestionEngineKind
+    /// When false, Cotabby runs deterministic typo handling but never asks an AI engine for a
+    /// continuation. This is distinct from global enablement because spelling correction remains
+    /// active in correction-only mode.
+    let isCompletionSuggestionsEnabled: Bool
     let selectedWordCountPreset: SuggestionWordCountPreset
     /// When true, the generation pipeline uses `customWordCountRange` for the length budget and
     /// prompt cue; otherwise it falls back to `selectedWordCountPreset.range`.

@@ -79,6 +79,27 @@ final class SuggestionCoordinatorPredictionTests: XCTestCase {
         })
     }
 
+    func test_generate_correctionOnlyModeSkipsAICompletionForCorrectText() async {
+        let rig = retained(makeCoordinatorRig(
+            snapshot: CotabbyTestFixtures.focusedInputSnapshot(precedingText: "This is correct"),
+            settingsSnapshot: CotabbyTestFixtures.settingsSnapshot(
+                isCompletionSuggestionsEnabled: false,
+                debounceMilliseconds: 1,
+                suppressCompletionsOnTypo: true,
+                offerTypoCorrections: true
+            )
+        ))
+
+        rig.coordinator.schedulePrediction()
+        await waitUntil("Correction-only pipeline never settled") { rig.coordinator.state == .idle }
+
+        XCTAssertTrue(rig.engine.requests.isEmpty)
+        XCTAssertNil(rig.interactionState.activeSession)
+        XCTAssertTrue(rig.overlayController.hideReasons.contains {
+            $0.contains("AI writing suggestions are disabled")
+        })
+    }
+
     // MARK: - Freshness gates in apply
 
     func test_apply_emptyNormalizedResultEndsIdle() async {
@@ -199,6 +220,7 @@ final class SuggestionCoordinatorPredictionTests: XCTestCase {
         let rig = retained(makeCoordinatorRig(
             snapshot: CotabbyTestFixtures.focusedInputSnapshot(precedingText: "I typed recieve"),
             settingsSnapshot: CotabbyTestFixtures.settingsSnapshot(
+                isCompletionSuggestionsEnabled: false,
                 debounceMilliseconds: 1,
                 suppressCompletionsOnTypo: true,
                 offerTypoCorrections: true
@@ -210,7 +232,7 @@ final class SuggestionCoordinatorPredictionTests: XCTestCase {
             rig.interactionState.activeSession?.kind.isCorrection == true
         }
 
-        XCTAssertTrue(rig.engine.requests.isEmpty, "Corrections are native; no model generation runs")
+        XCTAssertTrue(rig.engine.requests.isEmpty, "Correction-only mode must never call an AI engine")
         guard case .ready = rig.coordinator.state else {
             return XCTFail("A correction offer should present as ready, got \(rig.coordinator.state)")
         }

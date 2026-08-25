@@ -36,6 +36,7 @@ final class SettingsIndexTests: XCTestCase {
             ("ghost text size", .ghostTextSize),
             ("terminal", .suggestInIntegratedTerminals),
             ("vscode", .suggestInIntegratedTerminals),
+            ("spelling only", .aiWritingSuggestions),
             ("typo", .automaticallyFixTypos),
             ("model status", .modelStatus),
             ("battery", .batteryModel),

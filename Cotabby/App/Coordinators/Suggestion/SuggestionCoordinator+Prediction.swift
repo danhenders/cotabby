@@ -102,6 +102,16 @@ extension SuggestionCoordinator {
             return
         }
 
+        // Correction-only mode deliberately stops after the deterministic typo gate. Global
+        // enablement cannot represent this state because turning Cotabby off would also stop the
+        // Accessibility/input stream that notices misspellings in the first place.
+        guard settingsSnapshot.isCompletionSuggestionsEnabled else {
+            clearSuggestion()
+            hideOverlay(reason: "Overlay hidden because AI writing suggestions are disabled.")
+            state = .idle
+            return
+        }
+
         let context = interactionState.materializeContext(from: rawContext)
         // A cached suggestion consistent with the live text re-shows instantly: no debounce paid,
         // no model run. Covers backspace rollback, type-through re-entry, and field return.

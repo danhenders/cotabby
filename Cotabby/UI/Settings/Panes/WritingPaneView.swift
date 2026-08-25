@@ -9,6 +9,18 @@ struct WritingPaneView: View {
 
     var body: some View {
         SettingsPaneScaffold {
+            Section("Mode") {
+                Toggle(isOn: completionSuggestionsEnabledBinding) {
+                    SettingsRowLabel(
+                        title: "AI Writing Suggestions",
+                        description: "Suggest words and phrases as you type. Turn this off to keep " +
+                            "spelling corrections without AI continuations or question answers.",
+                        systemImage: "text.append"
+                    )
+                }
+                .settingsItem(.aiWritingSuggestions)
+            }
+
             Section("Length") {
                 Picker(selection: lengthChoiceBinding) {
                     ForEach(SuggestionWordCountPreset.allCases) { preset in
@@ -168,6 +180,13 @@ struct WritingPaneView: View {
                 }
             }
         }
+    }
+
+    private var completionSuggestionsEnabledBinding: Binding<Bool> {
+        Binding(
+            get: { suggestionSettings.isCompletionSuggestionsEnabled },
+            set: { suggestionSettings.setCompletionSuggestionsEnabled($0) }
+        )
     }
 
     private var autoAcceptTrailingPunctuationBinding: Binding<Bool> {

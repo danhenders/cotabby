@@ -26,6 +26,7 @@ final class SuggestionSettingsDomainTests: XCTestCase {
     func test_storeLoad_groupsExistingPersistenceKeysByOwningDomain() {
         defaults.set(false, forKey: "cotabbyGloballyEnabled")
         defaults.set(SuggestionEngineKind.appleIntelligence.rawValue, forKey: "cotabbySelectedEngine")
+        defaults.set(false, forKey: "cotabbyCompletionSuggestionsEnabled")
         defaults.set(true, forKey: "cotabbyClipboardContextEnabled")
         defaults.set(false, forKey: "cotabbyShowAcceptanceHint")
         defaults.set(false, forKey: "cotabbyLowPowerModeAutoDisableEnabled")
@@ -34,6 +35,7 @@ final class SuggestionSettingsDomainTests: XCTestCase {
 
         XCTAssertFalse(data.general.isGloballyEnabled)
         XCTAssertEqual(data.engine.selectedEngine, .appleIntelligence)
+        XCTAssertFalse(data.completion.isCompletionSuggestionsEnabled)
         XCTAssertTrue(data.context.isClipboardContextEnabled)
         XCTAssertFalse(data.presentation.showAcceptanceHint)
         XCTAssertFalse(data.general.isLowPowerModeAutoDisableEnabled)
@@ -59,6 +61,7 @@ final class SuggestionSettingsDomainTests: XCTestCase {
         model.selectEngine(.openAICompatible)
         model.setOpenAICompatibleModelName("domain-model")
         model.setFastModeEnabled(true)
+        model.setCompletionSuggestionsEnabled(false)
         model.setOfferTypoCorrections(false)
         model.setAcceptanceGranularity(.phrase)
 
@@ -67,6 +70,8 @@ final class SuggestionSettingsDomainTests: XCTestCase {
         XCTAssertEqual(domains.engine.selectedEngine, model.selectedEngine)
         XCTAssertEqual(domains.engine.openAICompatibleModelName, "domain-model")
         XCTAssertTrue(domains.context.isFastModeEnabled)
+        XCTAssertFalse(domains.completion.isCompletionSuggestionsEnabled)
+        XCTAssertFalse(model.snapshot.isCompletionSuggestionsEnabled)
         XCTAssertFalse(domains.correction.offerTypoCorrections)
         XCTAssertEqual(domains.completion.acceptanceGranularity, model.snapshot.acceptanceGranularity)
         XCTAssertEqual(model.snapshot.selectedEngine, .openAICompatible)

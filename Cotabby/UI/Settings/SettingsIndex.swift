@@ -39,6 +39,7 @@ enum SettingsItem: String, CaseIterable, Identifiable {
     case emojiPeopleStyle
     case emojiHistory
     // Writing
+    case aiWritingSuggestions
     case length
     case acceptPunctuation
     case addSpaceAfterAccept
@@ -124,6 +125,7 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .emojiSkinTone: return "Skin Tone"
         case .emojiPeopleStyle: return "People Emoji Style"
         case .emojiHistory: return "Emoji History"
+        case .aiWritingSuggestions: return "AI Writing Suggestions"
         case .length: return "Length"
         case .name: return "Name"
         case .languages: return "Languages"
@@ -200,6 +202,7 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .emojiSkinTone: return "hand.raised.fingers.spread"
         case .emojiPeopleStyle: return "person.2"
         case .emojiHistory: return "clock.arrow.circlepath"
+        case .aiWritingSuggestions: return "text.append"
         case .length: return "ruler"
         case .name: return "person"
         case .languages: return "globe"
@@ -260,7 +263,7 @@ enum SettingsItem: String, CaseIterable, Identifiable {
             return .appearance
         case .emojiPicker, .emojiSkinTone, .emojiPeopleStyle, .emojiHistory:
             return .emoji
-        case .length, .acceptPunctuation, .addSpaceAfterAccept, .name, .languages, .customRules,
+        case .aiWritingSuggestions, .length, .acceptPunctuation, .addSpaceAfterAccept, .name, .languages, .customRules,
              .hideSuggestionsOnTypo, .offerTypoCorrections, .spellingDictionaries, .automaticallyFixTypos:
             return .writing
         case .extendedContext, .contextLivePreview:
@@ -313,6 +316,7 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .emojiSkinTone: return "Prefer a skin tone in emoji suggestions."
         case .emojiPeopleStyle: return "Person, man, or woman variants when available."
         case .emojiHistory: return "Clear recently and frequently used emoji."
+        case .aiWritingSuggestions: return "Turn off AI continuations while keeping spelling corrections."
         case .length: return "How many words Cotabby aims for per suggestion."
         case .name: return "What Cotabby should call you."
         case .languages: return "Languages suggestions should be written in."
@@ -444,6 +448,9 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .emojiHistory:
             return ["history", "recent", "clear", "reset", "recents", "clear history",
                     "emoji history", "frequently used"]
+        case .aiWritingSuggestions:
+            return ["ai", "writing", "suggestions", "completion", "autocomplete", "continuation",
+                    "spelling only", "correction only", "answer questions", "ghost text"]
         case .length:
             return ["length", "words", "short", "long", "count", "verbose", "brief",
                     "tokens", "size", "concise", "min", "max", "range", "custom"]
